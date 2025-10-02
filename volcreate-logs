@@ -298,7 +298,7 @@ sub create_volume {
     }
 
     # Create the volume.
-    my @command = ('-t', 'logs', $volume, $quota_kbytes, $mountpoint);
+    my @command = ('-t', 'logs', $volume, "${quota_kbytes}k", $mountpoint);
     if ($quiet) {
         unshift(@command, '-q');
     }
@@ -392,11 +392,6 @@ sub parse_log {
         if (!($key =~ /^(name|path|type|quota)$/)) {
             warn "Unknown attribute on line $. ($key)\n";
             next;
-        }
-        if ($key eq 'quota') {
-            if ($value =~ /^\d+$/xms) {
-                $value = kbytes("${value}M");
-            }
         }
         $log{$key} = $value;
     }
